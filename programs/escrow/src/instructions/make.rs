@@ -35,8 +35,7 @@ pub struct Make<'info> {
      
      // Maker's Token Account A
      #[account(
-        init,
-        payer = maker,
+        mut,
         associated_token::mint = mint_a,
         associated_token::authority = maker,
         associated_token::token_program = token_program

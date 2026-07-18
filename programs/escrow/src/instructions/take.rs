@@ -23,6 +23,7 @@ pub struct Take<'info>{
         has_one = maker @ EscrowError::InvalidMaker,
         has_one = mint_a @ EscrowError::InvalidMintA,
         has_one = mint_b @ EscrowError::InvalidMintB,
+        close = maker,
     )]
     pub escrow: Box<Account<'info, Escrow>>,
 
@@ -34,7 +35,7 @@ pub struct Take<'info>{
     #[account(
         mut,
         associated_token::mint = mint_a,
-        associated_token::authority = maker,
+        associated_token::authority = escrow,
         associated_token::token_program = token_program
     )]
     pub vault : Box<InterfaceAccount<'info, TokenAccount>>,

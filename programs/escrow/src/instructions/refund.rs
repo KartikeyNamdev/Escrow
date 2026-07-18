@@ -30,6 +30,7 @@ pub struct Refund<'info>{
         bump,
         has_one = maker @ EscrowError::InvalidMaker,
         has_one = mint_a @ EscrowError::InvalidMintA,
+        close = maker,
     )]
     pub escrow : Box<Account<'info, Escrow>>,
 
@@ -85,14 +86,15 @@ impl <'info>Refund <'info>{
         
         // 3. Close Vault ATA Account
         close_account(
-            CpiContext::new(
-            self.token_program.to_account_info(), 
+            CpiContext::new_with_signer(
+                self.token_program.to_account_info(), 
                 CloseAccount { 
                     account: self.vault.to_account_info(),
                     destination: self.maker.to_account_info(),
                     authority: self.escrow.to_account_info()
-                }        
-        )
+                },
+                &signer_seeds
+            )
         )?;
         
         Ok(())
